@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo, useEffect } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import Header from '@/components/header'
@@ -27,10 +27,11 @@ export default function Home() {
 
   const categories = getCategories()
   const router = useRouter()
-  const searchParams = useSearchParams()
 
   useEffect(() => {
-    const cat = searchParams.get('category')
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    const cat = params.get('category')
     if (cat) {
       try {
         setSelectedCategory(decodeURIComponent(cat))
@@ -40,7 +41,7 @@ export default function Home() {
         setShowProductView(true)
       }
     }
-  }, [searchParams])
+  }, [])
 
   const filteredProducts = useMemo(() => {
     let results = ALL_PRODUCTS
