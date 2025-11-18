@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" fill="none">
+  <rect width="1200" height="1600" fill="#fff6f6"/>
+  <g transform="translate(150,200)">
+    <rect x="150" y="0" width="600" height="1200" rx="40" fill="#9b0f0f"/>
+    <ellipse cx="450" cy="1300" rx="250" ry="60" fill="#00000020"/>
+  </g>
+  <text x="50" y="1550" font-family="serif" font-size="36" fill="#222">Weihnachtskleidung</text>
+</svg>
