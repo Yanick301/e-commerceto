@@ -1607,6 +1607,67 @@ PRODUCTS.push(
   }
 )
 
+// Ensure we have at least 200 products by cloning existing ones with German variants
+(() => {
+  const nextId = () => Math.max(...PRODUCTS.map(p => p.id)) + 1
+
+  const translateToGerman = (text: string) => {
+    if (!text) return text
+    return text
+      .replace(/Leather/gi, 'Leder')
+      .replace(/Luxury/gi, 'Luxus')
+      .replace(/Premium/gi, 'Premium')
+      .replace(/Watch/gi, 'Uhr')
+      .replace(/Bag|Tasche/gi, 'Tasche')
+      .replace(/Suit/gi, 'Anzug')
+      .replace(/Men|Homme/gi, 'Herren')
+      .replace(/Woman|Women|Femme/gi, 'Damen')
+      .replace(/Cotton/gi, 'Baumwolle')
+      .replace(/Silk/gi, 'Seide')
+      .replace(/Wool/gi, 'Wolle')
+      .replace(/Cashmere|Kaschmir/gi, 'Kaschmir')
+      .replace(/Classic/gi, 'Klassisch')
+      .replace(/Vintage/gi, 'Vintage')
+      .replace(/Minimal/gi, 'Minimalistisch')
+      .replace(/Sport/gi, 'Sport')
+      .replace(/Hoodie/gi, 'Hoodie')
+      .replace(/Jacket/gi, 'Jacke')
+      .replace(/Shirt/gi, 'Hemd')
+      .replace(/Dress/gi, 'Kleid')
+      .replace(/Skirt/gi, 'Rock')
+      .replace(/Shoe|Shoes/gi, 'Schuhe')
+      .replace(/Sneaker|Baskets/gi, 'Sneaker')
+      .replace(/Belt/gi, 'Gürtel')
+      .replace(/Scarf/gi, 'Schal')
+      .replace(/Gloves/gi, 'Handschuhe')
+      .replace(/Watch/gi, 'Uhr')
+      .replace(/Set/gi, 'Set')
+      .replace(/Collection/gi, 'Kollektion')
+  }
+
+  while (PRODUCTS.length < 200) {
+    const source = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)]
+    const id = Math.max(...PRODUCTS.map(p => p.id)) + 1
+    const clone = { ...source }
+    clone.id = id
+    // Germanize name and descriptions modestly
+    clone.name = (clone.name ? translateToGerman(clone.name) : `Produkt ${id}`) + ' — Variante'
+    clone.description = translateToGerman(clone.description || '')
+    clone.longDescription = translateToGerman(clone.longDescription || '')
+    // Slight price variation
+    const variance = (Math.random() * 0.15) - 0.07
+    clone.price = Math.max(9.99, Number((clone.price * (1 + variance)).toFixed(2)))
+    // ensure image uses unique seed
+    if (clone.image && clone.image.includes('source.unsplash.com')) {
+      clone.image = clone.image.replace(/(&sig=)\d+/, `$1${clone.id}`)
+    } else if (!clone.image || clone.image.startsWith('/')) {
+      const query = encodeURIComponent(`${clone.category},${clone.subcategory}`)
+      clone.image = `https://source.unsplash.com/640x640/?${query}&sig=${clone.id}`
+    }
+    PRODUCTS.push(clone as any)
+  }
+})()
+
 // Provide a default export for modules that import the product list as default
 export default ALL_PRODUCTS
 

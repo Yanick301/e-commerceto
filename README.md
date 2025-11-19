@@ -75,6 +75,9 @@ npm run start
 - `npm run build` - Crée une build de production
 - `npm run start` - Lance le serveur de production
 - `npm run lint` - Vérifie le code avec ESLint
+ - `npm run scrape:html` - Lance le scraper HTML léger (`scripts/scrape_24s_html.js`)
+ - `npm run import:24s` - Normalise et génère `lib/imported_products.ts` à partir de `scripts/scrape-output/all-24s-products.json`
+ - `npm run build:opt` - Build optimisée pour production (standalone output)
 
 ## 🚢 Déploiement
 

@@ -1,8 +1,9 @@
-'use client'
+ 'use client'
 
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { supabase } from '@/lib/supabaseClient'
 
 export default function SignupPage() {
   const router = useRouter()
@@ -33,12 +34,20 @@ export default function SignupPage() {
     setLoading(true)
 
     try {
-      if (formData.email && formData.password.length >= 6) {
-        localStorage.setItem('user', JSON.stringify({
-          email: formData.email,
-          name: formData.firstName,
-          fullName: `${formData.firstName} ${formData.lastName}`
-        }))
+      const { data, error } = await supabase.auth.signUp({
+        email: formData.email,
+        password: formData.password,
+      }, {
+        data: {
+          firstName: formData.firstName,
+          lastName: formData.lastName
+        }
+      })
+
+      if (error) {
+        setError(error.message || 'Fehler bei der Registrierung')
+      } else {
+        // After sign up, Supabase often sends a confirmation email depending on settings
         router.push('/')
       }
     } catch (err) {

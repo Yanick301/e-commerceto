@@ -6,7 +6,10 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint .",
-    "start": "next start"
+    "start": "next start",
+    "scrape:html": "node ./scripts/scrape_24s_html.js",
+    "import:24s": "node ./scripts/import_24s.js",
+    "build:opt": "NODE_ENV=production next build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

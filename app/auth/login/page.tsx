@@ -1,9 +1,10 @@
-'use client'
+ 'use client'
 
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
+import { supabase } from '@/lib/supabaseClient'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -18,12 +19,11 @@ export default function LoginPage() {
     setLoading(true)
 
     try {
-      // Simulate authentication - in production, connect to real auth service
-      if (email && password.length >= 6) {
-        localStorage.setItem('user', JSON.stringify({ email, name: email.split('@')[0] }))
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+      if (error) {
+        setError(error.message || 'Fehler bei der Anmeldung')
+      } else if (data) {
         router.push('/')
-      } else {
-        setError('E-Mail oder Passwort ungültig')
       }
     } catch (err) {
       setError('Fehler bei der Anmeldung')

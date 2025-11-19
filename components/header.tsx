@@ -1,8 +1,9 @@
-'use client'
+ 'use client'
 
 import Link from 'next/link'
 import { ShoppingCart, Menu, X, LogOut, User } from 'lucide-react'
 import { useState, useEffect, useMemo } from 'react'
+import { supabase } from '@/lib/supabaseClient'
 import { getCategories } from '@/lib/products'
 import LanguageSelector from './language-selector'
 import { useLanguage } from '@/lib/language-context'
@@ -19,14 +20,37 @@ export default function Header({ cartCount, onCartClick }: HeaderProps) {
   const { language } = useLanguage()
 
   useEffect(() => {
-    const savedUser = localStorage.getItem('user')
-    if (savedUser) {
-      setUser(JSON.parse(savedUser))
+    let mounted = true
+
+    const getUser = async () => {
+      try {
+        const { data } = await supabase.auth.getUser()
+        if (mounted) setUser(data.user ?? null)
+      } catch (e) {
+        if (mounted) setUser(null)
+      }
+    }
+
+    getUser()
+
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return
+      if (event === 'SIGNED_IN') {
+        setUser(session?.user ?? null)
+      }
+      if (event === 'SIGNED_OUT') {
+        setUser(null)
+      }
+    })
+
+    return () => {
+      mounted = false
+      listener.subscription.unsubscribe()
     }
   }, [])
 
-  const handleLogout = () => {
-    localStorage.removeItem('user')
+  const handleLogout = async () => {
+    await supabase.auth.signOut()
     setUser(null)
     setMobileMenuOpen(false)
   }
