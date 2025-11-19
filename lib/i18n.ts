@@ -6,7 +6,7 @@ export const languages: { code: Language; name: string; flag: string }[] = [
   { code: 'en', name: 'English', flag: '🇬🇧' },
 ]
 
-export const defaultLanguage: Language = 'de'
+export const defaultLanguage: Language = 'fr'
 
 // Traductions complètes
 export const translations = {

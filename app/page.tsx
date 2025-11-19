@@ -262,6 +262,27 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Nouveautés - Grille produits (20 articles) */}
+        <section className="py-20 bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <span className="text-xs font-light tracking-widest text-accent uppercase">Nouveautés</span>
+                <h3 className="font-serif text-3xl font-light text-foreground mt-2">Sélection du moment</h3>
+              </div>
+              <div className="text-sm text-muted-foreground">17 articles disponibles</div>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {ALL_PRODUCTS.slice(0, 20).map((product, idx) => (
+                <div key={product.id} className="animate-in fade-in slide-in-from-bottom-4" style={{ animationDelay: `${idx * 30}ms` }}>
+                  <ProductCard product={product} onAddToCart={() => handleAddToCart(product)} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Category Showcase Sections - Design élégant et structuré */}
         <section className="py-32 bg-background space-y-40">
           {categories.map((category, index) => {
@@ -481,7 +502,7 @@ export default function Home() {
                   : 'text-muted-foreground hover:text-foreground border-b-2 border-transparent'
               }`}
             >
-                Alle
+                Tous
             </button>
             {categories.map(category => (
               <button

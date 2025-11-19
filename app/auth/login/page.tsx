@@ -1,13 +1,16 @@
- 'use client'
+"use client"
 
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { supabase } from '@/lib/supabaseClient'
+import { useLanguage } from '@/lib/language-context'
+import { t } from '@/lib/i18n'
 
 export default function LoginPage() {
   const router = useRouter()
+  const { language } = useLanguage()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -21,12 +24,12 @@ export default function LoginPage() {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) {
-        setError(error.message || 'Fehler bei der Anmeldung')
+        setError(error.message || 'Erreur lors de la connexion')
       } else if (data) {
         router.push('/')
       }
     } catch (err) {
-      setError('Fehler bei der Anmeldung')
+      setError('Erreur lors de la connexion')
     } finally {
       setLoading(false)
     }
@@ -38,25 +41,25 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-serif font-bold text-foreground mb-2">EZCENTIALS</h1>
-          <p className="text-muted-foreground tracking-widest text-sm">PREMIUM-KOLLEKTION</p>
+          <p className="text-muted-foreground tracking-widest text-sm">COLLECTION PREMIUM</p>
         </div>
 
         {/* Login Card */}
         <div className="bg-card border border-border rounded-lg p-8 shadow-lg">
-          <h2 className="text-2xl font-serif font-bold text-foreground mb-6">Anmelden</h2>
+          <h2 className="text-2xl font-serif font-bold text-foreground mb-6">Connexion</h2>
 
           <form onSubmit={handleLogin} className="space-y-6">
             {/* Email */}
             <div>
               <label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">
-                E-Mail
+                E-mail
               </label>
               <input
                 type="email"
                 id="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="max@example.de"
+                placeholder="votre@exemple.fr"
                 className="w-full px-4 py-3 border border-border rounded-lg bg-input text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent"
                 required
               />
@@ -65,7 +68,7 @@ export default function LoginPage() {
             {/* Password */}
             <div>
               <label htmlFor="password" className="block text-sm font-semibold text-foreground mb-2">
-                Passwort
+                Mot de passe
               </label>
               <input
                 type="password"
@@ -91,22 +94,22 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full btn-luxury-filled disabled:opacity-50"
             >
-              {loading ? 'Anmeldung...' : 'Anmelden'}
+              {loading ? 'Connexion...' : 'Se connecter'}
             </button>
           </form>
 
           {/* Divider */}
             <div className="my-6 flex items-center gap-3">
             <div className="flex-1 h-px bg-border" />
-            <span className="text-xs text-muted-foreground">ODER</span>
+            <span className="text-xs text-muted-foreground">OU</span>
             <div className="flex-1 h-px bg-border" />
           </div>
 
           {/* Sign Up Link */}
           <p className="text-center text-sm text-muted-foreground">
-            Noch kein Kunde?{' '}
+            Pas encore client ?{' '}
             <Link href="/auth/signup" className="text-accent font-semibold hover:underline">
-              Registrieren
+              Inscription
             </Link>
           </p>
         </div>
@@ -114,10 +117,10 @@ export default function LoginPage() {
         {/* Footer Links */}
         <div className="text-center mt-8 space-y-2">
           <Link href="/" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-            Zurück zur Startseite
+            Retour à l'accueil
           </Link>
           <p className="text-xs text-muted-foreground">
-            © 2025 EZCENTIALS. Alle Rechte vorbehalten.
+            © 2025 EZCENTIALS. Tous droits réservés.
           </p>
         </div>
       </div>

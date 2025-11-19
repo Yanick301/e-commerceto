@@ -1,4 +1,4 @@
- 'use client'
+"use client"
 
 import { useState } from 'react'
 import Link from 'next/link'
@@ -27,7 +27,7 @@ export default function SignupPage() {
     setError('')
 
       if (formData.password !== formData.confirmPassword) {
-        setError('Die Passwörter stimmen nicht überein')
+        setError('Les mots de passe ne correspondent pas')
       return
     }
 
@@ -45,13 +45,13 @@ export default function SignupPage() {
       })
 
       if (error) {
-        setError(error.message || 'Fehler bei der Registrierung')
+        setError(error.message || 'Erreur lors de l\'inscription')
       } else {
         // After sign up, Supabase often sends a confirmation email depending on settings
         router.push('/')
       }
     } catch (err) {
-      setError('Fehler bei der Registrierung')
+      setError('Erreur lors de l\'inscription')
     } finally {
       setLoading(false)
     }
@@ -63,18 +63,18 @@ export default function SignupPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-serif font-bold text-foreground mb-2">EZCENTIALS</h1>
-          <p className="text-muted-foreground tracking-widest text-sm">PREMIUM-KOLLEKTION</p>
+          <p className="text-muted-foreground tracking-widest text-sm">COLLECTION PREMIUM</p>
         </div>
 
         {/* Signup Card */}
         <div className="bg-card border border-border rounded-lg p-8 shadow-lg">
-          <h2 className="text-2xl font-serif font-bold text-foreground mb-6">Registrieren</h2>
+          <h2 className="text-2xl font-serif font-bold text-foreground mb-6">Inscription</h2>
 
           <form onSubmit={handleSignup} className="space-y-4">
             {/* First Name */}
             <div>
               <label htmlFor="firstName" className="block text-sm font-semibold text-foreground mb-2">
-                Vorname
+                Prénom
               </label>
               <input
                 type="text"
@@ -82,7 +82,7 @@ export default function SignupPage() {
                 name="firstName"
                 value={formData.firstName}
                 onChange={handleChange}
-                placeholder="Max"
+                placeholder="Jean"
                 className="w-full px-4 py-3 border border-border rounded-lg bg-input text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent"
                 required
               />
@@ -91,7 +91,7 @@ export default function SignupPage() {
             {/* Last Name */}
             <div>
               <label htmlFor="lastName" className="block text-sm font-semibold text-foreground mb-2">
-                Nachname
+                Nom
               </label>
               <input
                 type="text"
@@ -99,7 +99,7 @@ export default function SignupPage() {
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleChange}
-                placeholder="Mustermann"
+                placeholder="Dupont"
                 className="w-full px-4 py-3 border border-border rounded-lg bg-input text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent"
                 required
               />
@@ -108,7 +108,7 @@ export default function SignupPage() {
             {/* Email */}
             <div>
               <label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">
-                E-Mail
+                E-mail
               </label>
               <input
                 type="email"
@@ -116,7 +116,7 @@ export default function SignupPage() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="max@example.de"
+                placeholder="votre@exemple.fr"
                 className="w-full px-4 py-3 border border-border rounded-lg bg-input text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent"
                 required
               />
@@ -125,7 +125,7 @@ export default function SignupPage() {
             {/* Password */}
             <div>
               <label htmlFor="password" className="block text-sm font-semibold text-foreground mb-2">
-                Passwort
+                Mot de passe
               </label>
               <input
                 type="password"
@@ -142,7 +142,7 @@ export default function SignupPage() {
             {/* Confirm Password */}
             <div>
               <label htmlFor="confirmPassword" className="block text-sm font-semibold text-foreground mb-2">
-                Passwort bestätigen
+                Confirmer le mot de passe
               </label>
               <input
                 type="password"
@@ -169,15 +169,15 @@ export default function SignupPage() {
               disabled={loading}
               className="w-full btn-luxury-filled disabled:opacity-50"
             >
-              {loading ? 'Registrierung...' : 'Registrieren'}
+              {loading ? 'Inscription...' : "S'inscrire"}
             </button>
           </form>
 
           {/* Login Link */}
           <p className="text-center text-sm text-muted-foreground mt-6">
-            Bereits registriert?{' '}
+            Déjà inscrit ?{' '}
             <Link href="/auth/login" className="text-accent font-semibold hover:underline">
-              Anmelden
+              Connexion
             </Link>
           </p>
         </div>
@@ -185,10 +185,10 @@ export default function SignupPage() {
         {/* Footer Links */}
         <div className="text-center mt-8 space-y-2">
           <Link href="/" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-            Zurück zur Startseite
+            Retour à l'accueil
           </Link>
           <p className="text-xs text-muted-foreground">
-            © 2025 EZCENTIALS. Alle Rechte vorbehalten.
+            © 2025 EZCENTIALS. Tous droits réservés.
           </p>
         </div>
       </div>

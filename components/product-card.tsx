@@ -86,7 +86,7 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
           <button
             onClick={onAddToCart}
             className="text-foreground hover:text-accent transition-colors group/btn p-2 hover:bg-muted rounded-lg"
-            aria-label={`In den Warenkorb: ${product.name}`}
+            aria-label={`Ajouter au panier: ${product.name}`}
           >
             <ShoppingCart size={18} className="group-hover/btn:scale-110 transition-transform" />
           </button>
